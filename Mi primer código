@@ -1,0 +1,38 @@
+-- Día 2: FUNCIONES + LEADERSTATS (lo que verán todos los jugadores)
+
+-- Función 1: Dar cash (reutilizable)
+local function ganarCash(cantidad)
+    cash = cash + cantidad
+    print("💰 Ganaste", cantidad, "cash! Total:", cash)
+end
+
+-- Función 2: Plantar brainrot
+local function plantarBrainrot()
+    plantas = plantas + 1
+    print("🌿 Plantaste 1 brainrot! Total:", plantas)
+end
+
+-- Tus stats iniciales (leaderstats de Roblox)
+local nombre = "TuNombre"
+local cash = 0
+local plantas = 0
+
+print("=== INICIO DEL JUEGO ===")
+print("Jugador:", nombre)
+
+-- Simula 10 clics (botón plantar)
+for i = 1, 10 do
+    ganarCash(500)  -- Llama función
+    plantarBrainrot()  -- Llama función
+    wait(0.5)
+end
+
+-- Decisión: ¿Puedes mutar?
+if plantas >= 5 then
+    print("🔥 ¡TUS 5+ BRAINROTS MUTAN! Doble cash ahora!")
+    cash = cash * 2
+end
+
+print("=== FIN DÍA 2 ===")
+print("Final: Cash =", cash, "| Plantas =", plantas)
+print("¡Listo para Roblox Studio!")
